@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Post a Job | HireHub{% endblock %}
+
+{% block content %}
+
+
+<script>
+  if (!getToken()) {
+    window.location.replace("/login?next=/recruiter/post-job");
+  } else if (getRole() !== "recruiter") {
+    window.location.replace("/jobs");
+  }
+</script>
+<section class="auth-container">
+
+    <h1>Post a New Job</h1>
+
+    <p>Find the right candidate for your company.</p>
+
+    <form id="post-job-form">
+
+        <label>Job Title</label>
+        <input name="title"
+            type="text"
+            placeholder="e.g. Python Backend Developer"
+            required
+        >
+
+        <label>Company Name</label>
+        <input name="company"
+            type="text"
+            placeholder="Enter company name"
+            required
+        >
+
+        <label>Job Location</label>
+        <input name="location"
+            type="text"
+            placeholder="e.g. Hyderabad"
+            required
+        >
+
+        <label>Salary</label>
+        <input name="salary"
+            type="text"
+            placeholder="e.g. ₹4-6 LPA"
+            required
+        >
+
+        <label>Job Description</label>
+        <textarea name="description"
+            rows="5"
+            placeholder="Describe the job responsibilities..."
+            required
+        ></textarea>
+
+        <label>Requirements</label>
+        <textarea name="requirements"
+            rows="4"
+            placeholder="Enter required skills and qualifications..."
+            required
+        ></textarea>
+
+        <button type="submit" class="btn">
+            Publish Job
+        </button>
+
+    </form>
+
+</section>
+
+{% endblock %}

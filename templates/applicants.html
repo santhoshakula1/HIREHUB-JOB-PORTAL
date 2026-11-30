@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Applicants | HireHub{% endblock %}
+
+{% block content %}
+<script>
+  if (!getToken()) {
+    window.location.replace("/login?next=/recruiter/jobs/{{ job.id }}/applicants");
+  } else if (getRole() !== "recruiter") {
+    window.location.replace("/jobs");
+  }
+</script>
+
+<section class="applications-container">
+    <h1>Applicants</h1>
+    <p>{{ job.title }} · {{ job.company }}</p>
+    <p><a href="/recruiter/my-jobs">← Back to My Jobs</a></p>
+
+    <div id="applicants-list" data-job-id="{{ job.id }}">Loading...</div>
+</section>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Register | HireHub{% endblock %}
+
+{% block content %}
+
+<section class="auth-container">
+
+    <h1>Create Your Account</h1>
+    <p>Join HireHub and explore new opportunities.</p>
+
+    <form id="register-form">
+
+        <label>Full Name</label>
+        <input name="name" type="text" placeholder="Enter your full name" minlength="2" required>
+
+        <label>Email Address</label>
+        <input name="email" type="email" placeholder="Enter your email" required>
+
+        <label>Password</label>
+        <input name="password" type="password" placeholder="Create a password" minlength="8" required>
+
+        <label>Select Your Role</label>
+
+        <select name="role" required>
+            <option value="">Choose your role</option>
+            <option value="job_seeker">Job Seeker</option>
+            <option value="recruiter">Recruiter</option>
+        </select>
+
+        <button type="submit" class="btn">
+            Register
+        </button>
+
+    </form>
+
+    <p class="auth-link">
+        Already have an account?
+        <a href="/login">Login</a>
+    </p>
+
+</section>
+
+{% endblock %}

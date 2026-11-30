@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}HireHub{% endblock %}</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', path='css/style.css') }}">
+    <script src="{{ url_for('static', path='js/auth.js') }}"></script>
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <h2 class="logo">HireHub</h2>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/jobs">Jobs</a>
+            <a href="/login" data-show="guest">Login</a>
+            <a href="/register" data-show="guest">Register</a>
+            <a href="/recruiter/post-job" data-show="recruiter" hidden>Post Job</a>
+            <a href="/recruiter/my-jobs" data-show="recruiter" hidden>My Jobs</a>
+            <a href="/my-applications" data-show="job_seeker" hidden>My Applications</a>
+            <a href="#" id="logout-link" data-show="user" hidden>Logout</a>
+        </div>
+
+    </nav>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer>
+        <p>© 2026 HireHub. All rights reserved.</p>
+    </footer>
+
+    <script src="{{ url_for('static', path='js/app.js') }}"></script>
+</body>
+</html>

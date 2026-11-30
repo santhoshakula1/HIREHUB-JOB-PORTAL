@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Available Jobs | HireHub{% endblock %}
+
+{% block content %}
+
+<section class="jobs-section">
+
+    <h1>Available Jobs</h1>
+    <p>Explore job opportunities and find your next career.</p>
+
+    <div class="jobs-container">
+
+        {% for job in jobs %}
+
+        <div class="job-card">
+
+            <h2>{{ job.title }}</h2>
+
+            <p><strong>Company:</strong> {{ job.company }}</p>
+
+            <p><strong>Location:</strong> {{ job.location }}</p>
+
+            <p><strong>Salary:</strong> {{ job.salary }}</p>
+
+            <a href="/jobs/{{ job.id }}" class="btn">
+                View Details
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

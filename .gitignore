@@ -1,0 +1,19 @@
+
+# Virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Environment variables and secrets
+.env
+
+# Database files
+*.db
+
+# IDE settings
+.vscode/
+
+# Testing cache
+.pytest_cache/

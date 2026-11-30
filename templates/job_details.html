@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Job Details | HireHub{% endblock %}
+
+{% block content %}
+
+<section class="job-details">
+
+    <h1>{{ job.title }}</h1>
+
+    <div class="job-info">
+
+        <p><strong>Company:</strong> {{ job.company }}</p>
+
+        <p><strong>Location:</strong> {{ job.location }}</p>
+
+        <p><strong>Salary:</strong> {{ job.salary }}</p>
+
+    </div>
+    <div id="apply-area" data-job-id="{{ job.id }}">
+    <button id="apply-btn" class="btn" type="button">Apply Now</button>
+    <p id="apply-message"></p>
+</div>
+
+    <hr>
+
+    <h2>Job Description</h2>
+
+    <p>{{ job.description }}</p>
+
+    <h2>Requirements</h2>
+
+    <p>{{ job.requirements }}</p>
+
+    <a href="/jobs" class="btn">Back to Jobs</a>
+
+    <a href="#" class="btn">Apply Now</a>
+
+</section>
+
+{% endblock %}

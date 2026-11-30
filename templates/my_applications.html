@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}My Applications | HireHub{% endblock %}
+
+{% block content %}
+<script>
+  if (!getToken()) {
+    window.location.replace("/login?next=/my-applications");
+  } else if (getRole() !== "job_seeker") {
+    window.location.replace("/jobs");
+  }
+</script>
+
+<section class="applications-container">
+    <h1>My Applications</h1>
+    <p>Jobs you have applied to.</p>
+
+    <div id="applications-list">Loading...</div>
+</section>
+{% endblock %}

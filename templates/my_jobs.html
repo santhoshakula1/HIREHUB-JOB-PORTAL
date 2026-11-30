@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}My Jobs | HireHub{% endblock %}
+
+{% block content %}
+<script>
+  if (!getToken()) {
+    window.location.replace("/login?next=/recruiter/my-jobs");
+  } else if (getRole() !== "recruiter") {
+    window.location.replace("/jobs");
+  }
+</script>
+
+<section class="applications-container">
+    <h1>My Jobs</h1>
+    <p>Jobs you have posted and how many people applied.</p>
+    <p><a href="/recruiter/post-job">+ Post a new job</a></p>
+
+    <div id="my-jobs-list">Loading...</div>
+</section>
+{% endblock %}

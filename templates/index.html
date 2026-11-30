@@ -1,0 +1,34 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+Home | HireHub
+{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <h1>Find Your Dream Job Today</h1>
+
+    <p>
+        Discover opportunities and connect with
+        companies looking for talented people.
+    </p>
+
+    <div class="search-box">
+        <input
+            type="text"
+            placeholder="Enter job title..."
+        >
+
+        <button>Search Jobs</button>
+    </div>
+
+    <a href="/jobs" class="explore-btn">
+        Explore Jobs
+    </a>
+
+</section>
+
+{% endblock %}
