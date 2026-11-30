@@ -46,8 +46,14 @@ if (loginForm) {
       const data = await response.json();
       localStorage.setItem("access_token", data.access_token);
 
-      const next = new URLSearchParams(window.location.search).get("next");
-      const safeNext = next && next.startsWith("/") && !next.startsWith("//") ? next : null;
+           const next = new URLSearchParams(window.location.search).get("next");
+      let safeNext = null;
+      if (next) {
+        const url = new URL(next, window.location.origin);
+        if (url.origin === window.location.origin) {
+          safeNext = url.href;
+        }
+      }
 
       if (safeNext) {
         window.location.href = safeNext;
