@@ -77,13 +77,15 @@ def post_job_page(request: Request):
 
 @app.post("/api/register", response_model=UserOut, status_code=201)
 def register_user(user: UserCreate, db: Session = Depends(get_db)):
-    existing_user = db.query(User).filter(User.email == user.email).first()
+    email = user.email.lower()
+
+    existing_user = db.query(User).filter(User.email == email).first()
     if existing_user:
         raise HTTPException(status_code=400, detail="Email already registered")
 
     new_user = User(
         name=user.name.strip(),
-        email=user.email.lower(),
+        email=email,
         password=hash_password(user.password),
         role=user.role,
     )
@@ -92,10 +94,10 @@ def register_user(user: UserCreate, db: Session = Depends(get_db)):
     db.refresh(new_user)
     return new_user
 
-
 @app.post("/api/login", response_model=TokenResponse)
 def login_user(login_data: LoginRequest, db: Session = Depends(get_db)):
-    user = db.query(User).filter(User.email == login_data.email.lower()).first()
+    email = login_data.email.lower()
+    user = db.query(User).filter(User.email == email).first()
     if user is None or not verify_password(login_data.password, user.password):
         raise HTTPException(status_code=401, detail="Invalid email or password")
 
