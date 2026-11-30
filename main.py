@@ -43,8 +43,14 @@ def home(request: Request):
 
 
 @app.get("/jobs")
-def jobs_page(request: Request, db: Session = Depends(get_db)):
-    jobs = db.query(Job).order_by(Job.id.desc()).all()
+def jobs_page(request: Request, q: str = "", db: Session = Depends(get_db)):
+    query = db.query(Job)
+
+    search = q.strip()
+    if search:
+        query = query.filter(Job.title.icontains(search, autoescape=True))
+
+    jobs = query.order_by(Job.id.desc()).all()
     return templates.TemplateResponse(
         request=request, name="jobs.html", context={"jobs": jobs}
     )

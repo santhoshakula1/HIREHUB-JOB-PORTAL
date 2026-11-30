@@ -16,14 +16,15 @@ Home | HireHub
         companies looking for talented people.
     </p>
 
-    <div class="search-box">
+        <form class="search-box" action="/jobs" method="get">
         <input
             type="text"
+            name="q"
             placeholder="Enter job title..."
         >
 
-        <button>Search Jobs</button>
-    </div>
+        <button type="submit">Search Jobs</button>
+    </form>
 
     <a href="/jobs" class="explore-btn">
         Explore Jobs
