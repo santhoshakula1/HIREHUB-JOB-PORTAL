@@ -96,7 +96,11 @@ def register_user(user: UserCreate, db: Session = Depends(get_db)):
         role=user.role,
     )
     db.add(new_user)
-    db.commit()
+    try:
+        db.commit()
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(status_code=400, detail="Email already registered")
     db.refresh(new_user)
     return new_user
 

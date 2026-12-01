@@ -8,23 +8,35 @@ const registerForm = document.getElementById("register-form");
 if (registerForm) {
   registerForm.addEventListener("submit", async (event) => {
     event.preventDefault();
-    const form = new FormData(registerForm);
-    const response = await fetch("/api/register", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        name: form.get("name"),
-        email: form.get("email"),
-        password: form.get("password"),
-        role: form.get("role"),
-      }),
-    });
 
-    if (response.ok) {
-      window.location.href = "/login";
-    } else {
+    const button = registerForm.querySelector("button[type='submit']");
+    button.disabled = true;                      // block a second click
+    button.textContent = "Creating account...";  // show the user something is happening
+
+    const form = new FormData(registerForm);
+    try {
+      const response = await fetch("/api/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: form.get("name"),
+          email: form.get("email"),
+          password: form.get("password"),
+          role: form.get("role"),
+        }),
+      });
+
+      if (response.ok) {
+        window.location.href = "/login";
+        return;                                  
+      }
       alert(await readError(response));
+    } catch (error) {
+      alert("Network error. Please check your internet and try again.");
     }
+
+    button.disabled = false;                     
+    button.textContent = "Register";
   });
 }
 
