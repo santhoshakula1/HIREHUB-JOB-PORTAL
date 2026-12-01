@@ -19,8 +19,8 @@ class Application(Base):
         default=lambda: datetime.now(timezone.utc),
     )
 
-    job = relationship("Job")
-    applicant = relationship("User")
+    job = relationship("Job", back_populates="applications")
+    applicant = relationship("User", back_populates="applications")
 
     __table_args__ = (
         UniqueConstraint("job_id", "user_id", name="uq_application_job_user"),

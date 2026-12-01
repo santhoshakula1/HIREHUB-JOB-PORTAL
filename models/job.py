@@ -29,4 +29,10 @@ class Job(Base):
         back_populates="jobs",
         foreign_keys=[recruiter_id]
     )
+    
+    applications = relationship(
+        "Application",
+        back_populates="job",
+        cascade="all, delete-orphan",
+    )
 
