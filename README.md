@@ -2,16 +2,6 @@
 
 A full-stack job portal built with **FastAPI**, **PostgreSQL** and **SQLAlchemy**. Recruiters post jobs and manage applicants. Job seekers search jobs, apply with one click and track their application status.
 
-![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
-![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-D71F00?logo=sqlalchemy&logoColor=white)
-![JWT](https://img.shields.io/badge/Auth-JWT-000000?logo=jsonwebtokens&logoColor=white)
-
-![HireHub jobs page](screenshots/jobs.png)
-
----
-
 ## Features
 
 ### For job seekers
@@ -35,20 +25,6 @@ A full-stack job portal built with **FastAPI**, **PostgreSQL** and **SQLAlchemy*
 - **Ownership checks**: a recruiter can only edit, delete or view applicants for their own jobs (returns `403` otherwise)
 - **Input validation** with Pydantic (spaces are stripped before length checks, emails are validated)
 - Safe login redirects (`?next=` only accepts links on this site) and XSS-safe rendering (Jinja autoescape and `textContent` in JavaScript)
-
----
-
-## Screenshots
-
-| Job seeker: job details | Job seeker: My Applications |
-|---|---|
-| ![Job details](screenshots/job_details.png) | ![My applications](screenshots/my_applications.png) |
-
-| Recruiter: My Jobs | Recruiter: Applicants |
-|---|---|
-| ![My jobs](screenshots/recruiter_my_jobs.png) | ![Applicants](screenshots/recruiter_applicants.png) |
-
----
 
 ## Tech Stack
 
@@ -245,4 +221,4 @@ HIREHUB-JOB-PORTAL/
 
 **Santhosh Akula**
 - GitHub: [@santhoshakula1](https://github.com/santhoshakula1)
-- LinkedIn: [add your LinkedIn profile link here](https://www.linkedin.com/)
+
