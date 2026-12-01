@@ -1,11 +1,12 @@
 from datetime import datetime
-from typing import Literal
+from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, EmailStr, Field
+from pydantic import BaseModel, ConfigDict, EmailStr, Field,StringConstraints
 
 
 # ---------- Jobs ----------
 class JobCreate(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
     title: str = Field(min_length=2, max_length=150)
     company: str = Field(min_length=2, max_length=150)
     description: str = Field(min_length=10)
@@ -67,7 +68,7 @@ class StatusUpdate(BaseModel):
 
 # ---------- Users and login ----------
 class UserCreate(BaseModel):
-    name: str = Field(min_length=2, max_length=100)
+    name: Annotated[str, StringConstraints(strip_whitespace=True, min_length=2, max_length=100)]
     email: EmailStr
     password: str = Field(min_length=8)
     role: Literal["recruiter", "job_seeker"]

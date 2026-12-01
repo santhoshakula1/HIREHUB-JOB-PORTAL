@@ -25,4 +25,8 @@ class User(Base):
         back_populates="recruiter",
         foreign_keys="Job.recruiter_id"
     )
-
+    applications = relationship(
+        "Application",
+        back_populates="applicant",
+        cascade="all, delete-orphan",
+    )

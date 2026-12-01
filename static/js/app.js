@@ -1,6 +1,10 @@
 async function readError(response) {
   const data = await response.json().catch(() => ({}));
-  if (Array.isArray(data.detail)) return data.detail[0]?.msg || "Invalid input";
+  if (Array.isArray(data.detail)) {
+    const error = data.detail[0];
+    const field = error?.loc?.at(-1);              // last item of loc = the field name, e.g. "title"
+    return field ? `${field}: ${error.msg}` : (error?.msg || "Invalid input");
+  }
   return data.detail || "Request failed";
 }
 
