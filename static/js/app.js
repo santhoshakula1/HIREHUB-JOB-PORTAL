@@ -384,7 +384,94 @@ async function loadMyJobs() {
     applicantsLink.textContent = `View applicants (${job.applicant_count})`;
     count.appendChild(applicantsLink);
 
-    card.append(title, details, count);
+    const actions = document.createElement("p");
+
+    const editLink = document.createElement("a");
+    editLink.href = `/recruiter/jobs/${job.id}/edit`;
+    editLink.className = "btn btn-edit";
+    editLink.textContent = "Edit";
+
+    const deleteButton = document.createElement("button");
+    deleteButton.type = "button";
+    deleteButton.className = "btn btn-delete";
+    deleteButton.textContent = "Delete";
+    deleteButton.addEventListener("click", () => deleteJob(job, card, deleteButton));
+
+    actions.append(editLink, " ", deleteButton);
+
+    card.append(title, details, count, actions);
     myJobsList.appendChild(card);
   }
+}
+
+async function deleteJob(job, card, button) {
+  const sure = confirm(`Delete "${job.title}"? Its applications will also be deleted.`);
+  if (!sure) return;
+
+  button.disabled = true;
+  try {
+    const response = await fetch(`/api/jobs/${job.id}`, {
+      method: "DELETE",
+      headers: { "Authorization": `Bearer ${getToken()}` },
+    });
+
+    if (response.ok) {
+      card.remove();
+      if (myJobsList.children.length === 0) {
+        myJobsList.textContent = "You have no jobs posted.";
+      }
+      return;
+    }
+    if (response.status === 401) {
+      localStorage.removeItem("access_token");
+      window.location.href = "/login?next=/recruiter/my-jobs";
+      return;
+    }
+    alert(await readError(response));
+  } catch (error) {
+    alert("Network error. Please check your internet and try again.");
+  }
+  button.disabled = false;
+}
+
+const editJobForm = document.getElementById("edit-job-form");
+if (editJobForm) {
+  editJobForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const jobId = Number(editJobForm.dataset.jobId);
+    const loginUrl = `/login?next=/recruiter/jobs/${jobId}/edit`;
+    const token = getToken();
+    if (!token) {
+      window.location.href = loginUrl;
+      return;
+    }
+
+    const button = editJobForm.querySelector("button[type='submit']");
+    button.disabled = true;
+    const payload = Object.fromEntries(new FormData(editJobForm).entries());
+    try {
+      const response = await fetch(`/api/jobs/${jobId}`, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${token}`,
+        },
+        body: JSON.stringify(payload),
+      });
+
+      if (response.ok) {
+        window.location.href = "/recruiter/my-jobs";
+        return;
+      }
+      if (response.status === 401) {
+        localStorage.removeItem("access_token");
+        window.location.href = loginUrl;
+        return;
+      }
+      alert(await readError(response));
+    } catch (error) {
+      alert("Network error. Please check your internet and try again.");
+    }
+    button.disabled = false;
+  });
 }

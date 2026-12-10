@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Job | HireHub{% endblock %}
+
+{% block content %}
+<script>
+  if (!getToken()) {
+    window.location.replace("/login?next=/recruiter/jobs/{{ job.id }}/edit");
+  } else if (getRole() !== "recruiter") {
+    window.location.replace("/jobs");
+  }
+</script>
+
+<section class="auth-container">
+
+    <h1>Edit Job</h1>
+    <p><a href="/recruiter/my-jobs">← Back to My Jobs</a></p>
+
+    <form id="edit-job-form" data-job-id="{{ job.id }}">
+
+        <label>Job Title</label>
+        <input name="title" type="text" value="{{ job.title }}" required>
+
+        <label>Company Name</label>
+        <input name="company" type="text" value="{{ job.company }}" required>
+
+        <label>Job Location</label>
+        <input name="location" type="text" value="{{ job.location }}" required>
+
+        <label>Salary</label>
+        <input name="salary" type="text" value="{{ job.salary }}" required>
+
+        <label>Job Description</label>
+        <textarea name="description" rows="5" required>{{ job.description }}</textarea>
+
+        <label>Requirements</label>
+        <textarea name="requirements" rows="4" required>{{ job.requirements }}</textarea>
+
+        <button type="submit" class="btn">Save Changes</button>
+
+    </form>
+
+</section>
+{% endblock %}

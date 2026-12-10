@@ -81,6 +81,16 @@ def post_job_page(request: Request):
     return templates.TemplateResponse(request=request, name="post_job.html", context={})
 
 
+@app.get("/recruiter/jobs/{job_id}/edit")
+def edit_job_page(job_id: int, request: Request, db: Session = Depends(get_db)):
+    job = db.get(Job, job_id)
+    if job is None:
+        raise HTTPException(status_code=404, detail="Job not found")
+    return templates.TemplateResponse(
+        request=request, name="edit_job.html", context={"job": job}
+    )
+
+
 @app.post("/api/register", response_model=UserOut, status_code=201)
 def register_user(user: UserCreate, db: Session = Depends(get_db)):
     email = user.email.lower()
